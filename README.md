@@ -9,9 +9,14 @@ cd live-server-monitor
 docker compose up -d --build
 ```
 
-Open locally on the Ubuntu host: `http://127.0.0.1:8090`
+Open locally on the Ubuntu host: `http://127.0.0.1:8090`. From another device on
+the same LAN, open `http://<host-lan-ip>:8090` (for example,
+`http://192.168.0.12:8090`).
 
-From another computer, use a VPN/private network or configure an authenticated reverse proxy. The default compose file binds to loopback intentionally. Do not expose the dashboard directly to the public internet; this starter does not include user authentication.
+The dashboard has no user authentication. This port mapping makes it available
+on the host's network interfaces, so restrict access with your network/firewall
+and do not expose it directly to the public internet. For access outside your
+LAN, use a VPN or an authenticated reverse proxy.
 
 ## Add monitors
 
