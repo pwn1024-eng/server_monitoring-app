@@ -1,0 +1,17 @@
+services:
+  live-server-monitor:
+    build: .
+    container_name: live-server-monitor
+    restart: unless-stopped
+    ports:
+      # Keep the dashboard local; expose through VPN or an authenticated reverse proxy.
+      - "127.0.0.1:8090:8000"
+    environment:
+      DATABASE_PATH: /data/monitor.db
+      CHECK_INTERVAL_SECONDS: 30
+      REQUEST_TIMEOUT_SECONDS: 5
+    volumes:
+      - monitor_data:/data
+
+volumes:
+  monitor_data:
